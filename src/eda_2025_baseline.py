@@ -42,7 +42,7 @@ def build_baseline(payload: dict, output: str | Path) -> dict:
     ax = axes[1, 0]
     residence = residence.assign(pct=100 * residence["count"] / mar_oct).sort_values("count")
     ax.barh(residence["zone"], residence["pct"], color=[GRAY, "#DC2626", "#60A5FA", NAVY])
-    ax.set_xlim(0, 81)
+    ax.set_xlim(0, max(81, residence["pct"].max() * 1.18))
     for y, value in enumerate(residence["pct"]):
         ax.text(value + 0.6, y, f"{value:.1f}%", va="center", fontsize=9)
     ax.set_title(f"거주지 권역 분포 · 3–10월, n={mar_oct:,}", fontweight="bold", loc="left")
@@ -56,7 +56,7 @@ def build_baseline(payload: dict, output: str | Path) -> dict:
     ax.bar(["상반기", "하반기"], [first_half, second_half], color=[GRAY, BLUE], width=0.52)
     for i, count in enumerate((first_half, second_half)):
         ax.text(i, count + 30, f"{int(count):,}", ha="center", fontweight="bold")
-    ax.set_ylim(0, max(first_half, second_half) * 1.2)
+    ax.set_ylim(0, max(1, max(first_half, second_half) * 1.2))
     ax.set_title("상·하반기 방문 기록 비교", fontweight="bold", loc="left")
     finish(ax)
 

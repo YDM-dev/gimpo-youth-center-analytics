@@ -39,13 +39,13 @@ def build_kpi_report(payload: dict, output: str | Path) -> dict:
                    ("3–6월 방문", "mar_jun", "visitors"), ("3–6월 수강", "mar_jun", "enrollments")]
     bars = [report[period][metric]["ratio"] for _, period, metric in period_keys]
     ypos = np.arange(4)
-    ax.barh(ypos, bars, color=[NAVY, BLUE, TEAL, "#38BDF8"])
+    ax.barh(ypos, [v if v is not None else 0 for v in bars], color=[NAVY, BLUE, TEAL, "#38BDF8"])
     ax.set_yticks(ypos, [row[0] for row in period_keys])
     ax.invert_yaxis()
-    ax.set_xlim(0, 2.9)
+    ax.set_xlim(0, max(1.3, max((v for v in bars if v is not None), default=1) * 1.25))
     ax.axvline(1, color=GRAY, linestyle="--", linewidth=1)
     for i, value in enumerate(bars):
-        ax.text(value + 0.05, i, f"{value:.2f}배", va="center", fontweight="bold")
+        ax.text((value or 0) + 0.05, i, f"{value:.2f}배" if value is not None else "N/A", va="center", fontweight="bold")
     ax.set_title("동일 월 기준 전년 대비 배율", fontweight="bold", loc="left")
     ax.grid(axis="x", color="#E2E8F0", linestyle="--", linewidth=0.7)
     ax.set_axisbelow(True)
@@ -79,7 +79,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("outputs/2026_kpi_comparison.png"))
     args = parser.parse_args()
     report = build_kpi_report(load_aggregates(args.data), args.output)
-    print(f"Saved {args.output} | Jan–May visits: {report['jan_may']['visitors']['ratio']:.2f}x")
+    ratio = report["mar_jun"]["visitors"]["ratio"]
+    print(f"Saved {args.output} | Mar–Jun visits: {ratio if ratio is not None else 'N/A'}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,17 @@
 {
+  "mar_may": {
+    "period": "03-05",
+    "visitors": {
+      "2025": 1250,
+      "2026": 2140,
+      "ratio": 1.712
+    },
+    "enrollments": {
+      "2025": 488,
+      "2026": 800,
+      "ratio": 1.6393
+    }
+  },
   "jan_may": {
     "period": "01-05",
     "visitors": {

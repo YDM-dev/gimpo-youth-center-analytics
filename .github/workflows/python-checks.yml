@@ -18,3 +18,4 @@ jobs:
       - run: python -m pytest -q
       - run: python src/eda_2025_baseline.py --output outputs/ci_baseline.png
       - run: python src/evaluate_2026_kpi.py --output outputs/ci_kpi.png
+      - run: python scripts/run_demo.py --output-dir outputs/ci_demo

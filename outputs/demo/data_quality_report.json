@@ -1,0 +1,37 @@
+{
+  "dataset": "synthetic demonstration only; not Gimpo operational records",
+  "total_rows": 7,
+  "quality_status_counts": {
+    "valid": 4,
+    "missing_checkout": 1,
+    "invalid_time_order": 1,
+    "invalid_checkout_format": 1
+  },
+  "visit_category_counts": {
+    "utility": 3,
+    "program": 2,
+    "consultation": 1,
+    "study": 1
+  },
+  "valid_duration_percent": 57.14,
+  "monthly_site_counts": [
+    {
+      "month": "2026-03",
+      "site": "본원",
+      "records": 3,
+      "valid_duration_records": 2
+    },
+    {
+      "month": "2026-03",
+      "site": "외곽",
+      "records": 2,
+      "valid_duration_records": 1
+    },
+    {
+      "month": "2026-04",
+      "site": "외곽",
+      "records": 2,
+      "valid_duration_records": 1
+    }
+  ]
+}
