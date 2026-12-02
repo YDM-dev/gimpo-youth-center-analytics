@@ -25,22 +25,25 @@ def run_demo(output_dir: Path) -> dict:
             "purpose": ["스터디", "상담", "출력"], "site": ["본원"] * 3,
         }).to_excel(root / "01_demo.xlsx", index=False)
         pd.DataFrame({
-            "입실시간": ["2026-03-05 09:10", "2026-03-05 10:10", "2026-04-01 10:00", "2026-04-01 12:00"],
-            "퇴실시간": ["2026-03-05 09:05", "2026-03-05 10:13", "invalid", "2026-04-01 13:00"],
-            "이용목적": ["프로그램", "대여", "출력", "프로그램"], "거점": ["외곽"] * 4,
+            "입실시간": ["2026-03-05 09:10", "2026-03-05 10:10", "2026-04-01 10:00", "2026-04-01 12:00", "2026-04-02 08:00"],
+            "퇴실시간": ["2026-03-05 09:05", "2026-03-05 10:13", "invalid", "2026-04-01 13:00", "2026-04-02 21:00"],
+            "이용목적": ["프로그램", "대여", "출력", "프로그램", "스터디"], "거점": ["외곽"] * 5,
         }).to_excel(root / "02_demo.xlsx", index=False)
         csv_path = root / "processed.csv"
-        stats = prepare_workbooks(root, csv_path)
+        stats = prepare_workbooks(root, csv_path, closing_time="21:00", max_stay_minutes=720)
         frame = pd.read_csv(csv_path, parse_dates=["check_in", "check_out"])
-        valid = frame[frame["quality_status"].eq("valid")]
+        valid = frame[frame["report_minutes"].notna()]
         grouped = (frame.assign(month=frame["check_in"].dt.strftime("%Y-%m"),
-                                valid_duration=frame["quality_status"].eq("valid").astype(int))
+                                valid_duration=frame["report_minutes"].notna().astype(int))
                    .groupby(["month", "site"], dropna=False)
                    .agg(records=("quality_status", "size"), valid_duration_records=("valid_duration", "sum"))
                    .reset_index())
         report = {
             "dataset": "synthetic demonstration only; not Gimpo operational records",
             "total_rows": stats["total_rows"],
+            "closing_time_example": "21:00",
+            "max_stay_minutes": 720,
+            "checkout_adjusted": stats["checkout_adjusted"],
             "quality_status_counts": stats["quality_status_counts"],
             "visit_category_counts": stats["visit_category_counts"],
             "valid_duration_percent": round(100 * len(valid) / len(frame), 2),
@@ -52,7 +55,7 @@ def run_demo(output_dir: Path) -> dict:
         fig, ax = plt.subplots(figsize=(8.5, 4.2), dpi=150)
         counts = report["quality_status_counts"]
         labels = list(counts)
-        bars = ax.barh(labels, [counts[label] for label in labels], color=["#0F766E" if label == "valid" else "#94A3B8" for label in labels])
+        bars = ax.barh(labels, [counts[label] for label in labels], color=["#0F766E" if label in {"valid", "closing_time_adjusted"} else "#94A3B8" for label in labels])
         ax.bar_label(bars, padding=4)
         ax.set_xlim(0, max(counts.values()) + 1)
         ax.invert_yaxis()

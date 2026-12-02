@@ -1,25 +1,29 @@
 {
   "dataset": "synthetic demonstration only; not Gimpo operational records",
-  "total_rows": 7,
+  "total_rows": 8,
+  "closing_time_example": "21:00",
+  "max_stay_minutes": 720,
+  "checkout_adjusted": 1,
   "quality_status_counts": {
     "valid": 4,
-    "missing_checkout": 1,
+    "closing_time_adjusted": 1,
     "invalid_time_order": 1,
-    "invalid_checkout_format": 1
+    "invalid_checkout_format": 1,
+    "excessive_duration": 1
   },
   "visit_category_counts": {
     "utility": 3,
+    "study": 2,
     "program": 2,
-    "consultation": 1,
-    "study": 1
+    "consultation": 1
   },
-  "valid_duration_percent": 57.14,
+  "valid_duration_percent": 62.5,
   "monthly_site_counts": [
     {
       "month": "2026-03",
       "site": "본원",
       "records": 3,
-      "valid_duration_records": 2
+      "valid_duration_records": 3
     },
     {
       "month": "2026-03",
@@ -30,7 +34,7 @@
     {
       "month": "2026-04",
       "site": "외곽",
-      "records": 2,
+      "records": 3,
       "valid_duration_records": 1
     }
   ]

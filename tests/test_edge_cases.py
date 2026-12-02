@@ -97,7 +97,7 @@ def test_synthetic_demo(tmp_path):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
     from run_demo import run_demo
     report = run_demo(tmp_path)
-    assert report["total_rows"] == 7
-    assert report["quality_status_counts"] == {"valid": 4, "missing_checkout": 1, "invalid_time_order": 1, "invalid_checkout_format": 1}
-    assert sum(row["records"] for row in report["monthly_site_counts"]) == 7
+    assert report["total_rows"] == 8
+    assert report["quality_status_counts"] == {"valid": 4, "closing_time_adjusted": 1, "invalid_time_order": 1, "invalid_checkout_format": 1, "excessive_duration": 1}
+    assert sum(row["records"] for row in report["monthly_site_counts"]) == 8
     assert (tmp_path / "data_quality_report.png").is_file()
